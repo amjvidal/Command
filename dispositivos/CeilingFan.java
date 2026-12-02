@@ -1,6 +1,10 @@
 package dispositivos;
 
-public class CeilingFan {
+import java.io.Serializable;
+
+public class CeilingFan implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     public static final int HIGH = 3;
     public static final int MEDIUM = 2;
     public static final int LOW = 1;

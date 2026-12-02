@@ -1,6 +1,10 @@
 package dispositivos;
 
-public class Hottub {
+import java.io.Serializable;
+
+public class Hottub implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private int temperature;
 
     public void circulate() {

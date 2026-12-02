@@ -1,6 +1,10 @@
 package dispositivos;
 
-public class Light {
+import java.io.Serializable;
+
+public class Light implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     public void on() {
         System.out.println("Luz ligada.");
     }

@@ -1,6 +1,10 @@
 package dispositivos;
 
-public class TV {
+import java.io.Serializable;
+
+public class TV implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private int channel;
     private int volume;
 

@@ -1,6 +1,9 @@
 package dispositivos;
 
-public class Sound {
+import java.io.Serializable;
+
+public class Sound implements Serializable {
+    private static final long serialVersionUID = 1L;
     private int volume;
 
     public void on() {

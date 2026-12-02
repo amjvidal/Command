@@ -1,6 +1,6 @@
 package comandos;
 
-import java.io.EOFException;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -15,24 +15,25 @@ public interface Command extends Serializable {
     void execute();
 
     default void store(String arquivo) {
-        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(arquivo, true))) {
-            oos.writeObject(this);
+        List<Command> historico = load(arquivo);
+        historico.add(this);
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(arquivo))) {
+            oos.writeObject(historico);
         } catch (IOException e) {
             throw new RuntimeException("Erro ao salvar comando no disco: " + e.getMessage(), e);
         }
     }
 
+    @SuppressWarnings("unchecked")
     static List<Command> load(String arquivo) {
-        List<Command> comandos = new ArrayList<>();
-        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(arquivo))) {
-            while (true) {
-                comandos.add((Command) ois.readObject());
-            }
-        } catch (EOFException e) {
-            // Fim esperado da leitura do arquivo
+        File file = new File(arquivo);
+        if (!file.exists() || file.length() == 0) {
+            return new ArrayList<>();
+        }
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+            return (List<Command>) ois.readObject();
         } catch (IOException | ClassNotFoundException e) {
             throw new RuntimeException("Erro ao carregar comandos do disco: " + e.getMessage(), e);
         }
-        return comandos;
     }
 }

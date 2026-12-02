@@ -1,6 +1,10 @@
 package dispositivos;
 
-public class GarageDoor {
+import java.io.Serializable;
+
+public class GarageDoor implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     public void up() {
         System.out.println("Portao da garagem subindo.");
     }
